@@ -11,6 +11,8 @@ const models = {
     Sequelize,
     User: require('./user')(sequelize, Sequelize.DataTypes),
     token: require('./token')(sequelize, Sequelize.DataTypes),
+    preference: require('./preference')(sequelize, Sequelize.DataTypes),
+    item: require('./item')(sequelize, Sequelize.DataTypes),
 };
 
 Object.keys(models).forEach((modelName) => {

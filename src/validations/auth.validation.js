@@ -7,6 +7,10 @@ const register = {
         password: Joi.string().required().custom(password),
         firstName: Joi.string().required(),
         lastName: Joi.string().required(),
+        role: Joi.string().valid('user', 'admin').optional(),
+        image: Joi.string().uri().optional(),
+        phoneNumber: Joi.string().optional(),
+        address: Joi.string().optional(),
     }),
 };
 

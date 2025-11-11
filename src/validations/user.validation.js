@@ -7,6 +7,9 @@ const createUser = {
         password: Joi.string().required().custom(password),
         name: Joi.string().required(),
         role: Joi.string().required().valid('user', 'admin'),
+        image: Joi.string().uri().optional(),
+        phoneNumber: Joi.string().optional(),
+        address: Joi.string().optional(),
     }),
 };
 
@@ -22,19 +25,22 @@ const getUsers = {
 
 const getUser = {
     params: Joi.object().keys({
-        userId: Joi.string().custom(objectId),
+        userId: Joi.string().guid({ version: ['uuidv4', 'uuidv1', 'uuidv3', 'uuidv5'] }),
     }),
 };
 
 const updateUser = {
     params: Joi.object().keys({
-        userId: Joi.required().custom(objectId),
+        userId: Joi.string().guid({ version: ['uuidv4', 'uuidv1', 'uuidv3', 'uuidv5'] }).required(),
     }),
     body: Joi.object()
         .keys({
             email: Joi.string().email(),
             password: Joi.string().custom(password),
             name: Joi.string(),
+            image: Joi.string().uri().optional(),
+            phoneNumber: Joi.string().optional(),
+            address: Joi.string().optional(),
         })
         .min(1),
 };
